@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akif Omar — Web • Systems • Security</title>
+
+  <!-- Google Fonts: Syne (Display), Space Grotesk (Body), JetBrains Mono (Code/Terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       THEME TOKENS (Wisteria Shimmer vs Cyber Matrix)
+       ========================================================================== */
+    :root {
+      --bg-base: #060412;
+      --bg-surface: rgba(16, 11, 36, 0.58);
+      --bg-surface-strong: rgba(12, 8, 28, 0.82);
+      --border-subtle: rgba(192, 132, 252, 0.2);
+      --border-bright: rgba(244, 114, 182, 0.55);
+      --accent-1: #8b5cf6; /* Electric Violet */
+      --accent-2: #c084fc; /* Wisteria */
+      --accent-3: #f472b6; /* Luminous Rose */
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --glow-1: rgba(139, 92, 246, 0.45);
+      --glow-2: rgba(244, 114, 182, 0.4);
+      --spotlight: rgba(244, 114, 182, 0.22);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #fbcfe8 30%, #c084fc 60%, #f472b6 85%, #ffffff 100%);
+    }
+
+    body.theme-matrix {
+      --bg-base: #020804;
+      --bg-surface: rgba(4, 22, 10, 0.62);
+      --bg-surface-strong: rgba(2, 14, 6, 0.86);
+      --border-subtle: rgba(0, 255, 65, 0.22);
+      --border-bright: rgba(0, 255, 65, 0.65);
+      --accent-1: #008f11; /* Deep Matrix Green */
+      --accent-2: #00ff41; /* Neon Emerald */
+      --accent-3: #34d399; /* Mint Glow */
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --glow-1: rgba(0, 255, 65, 0.35);
+      --glow-2: rgba(0, 143, 17, 0.45);
+      --spotlight: rgba(0, 255, 65, 0.2);
+      --title-grad: linear-gradient(120deg, #ecfdf5 0%, #00ff41 35%, #34d399 65%, #00ff41 85%, #ecfdf5 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.4s ease;
+    }
+
+    /* Fullscreen Interactive Ambient Canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Content Layer */
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.5s ease;
+    }
+
+    .glass-nav {
+      background: var(--bg-surface-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Iridescent Shimmer Hero Title */
+    .shimmer-title {
+      background: var(--title-grad);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerFlow 6s linear infinite;
+      filter: drop-shadow(0 0 28px var(--glow-1));
+      will-change: transform;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Glowing Buttons */
+    .btn-glow {
+      position: relative;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+      color: #ffffff;
+      box-shadow: 0 0 24px var(--glow-1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px var(--glow-2), 0 0 14px var(--glow-1);
+      filter: brightness(1.1);
+    }
+
+    .btn-outline-glow {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-outline-glow:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+      box-shadow: 0 0 24px var(--glow-1);
+    }
+
+    /* Accent Text Helpers */
+    .text-accent-2 { color: var(--accent-2); }
+    .text-accent-3 { color: var(--accent-3); }
+    .border-accent { border-color: var(--border-subtle); }
+
+    /* Typing Cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.15em;
+      background-color: var(--accent-3);
+      margin-left: 4px;
+      vertical-align: -0.15em;
+      animation: blinkCursor 0.9s steps(2, start) infinite;
+      box-shadow: 0 0 10px var(--accent-3);
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* 3D Mouse Tilt Project Cards with Dynamic Spotlight */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--border-bright);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 28px var(--glow-1);
+    }
+
+    .tilt-card-inner {
+      position: relative;
+      z-index: 1;
+      transform: translateZ(20px);
+    }
+
+    /* Tech Stack Hover Cards */
+    .tech-badge {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .tech-badge:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-bright);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 8px 24px var(--glow-1);
+    }
+
+    /* Terminal Scrollbar */
+    .terminal-output::-webkit-scrollbar {
+      width: 6px;
+    }
+    .terminal-output::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .terminal-output::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 999px;
+    }
+
+    /* Glowing Divider */
+    .glow-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-2), var(--accent-3), transparent);
+      opacity: 0.65;
+    }
+
+    /* Subtle Pulse for Status Dot */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 var(--glow-2); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 0, 0, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+    .status-dot {
+      background-color: var(--accent-3);
+      animation: pulseRing 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
+
+  <!-- Fullscreen Interactive Canvas Background -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Layer -->
+  <div class="content-layer min-h-screen flex flex-col">
+
+    <!-- ========================================================================
+         SLEEK GLASSMORPHISM NAVIGATION BAR
+         ======================================================================== -->
+    <header class="glass-nav sticky top-0 z-50 w-full">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- Brand Monogram -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-xs border border-accent bg-white/5 text-accent-2 group-hover:scale-105 transition-transform">
+            AO
+          </span>
+          <span class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-white">
+            AO <span class="text-accent-3">//</span> AKIF OMAR
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#terminal" class="hover:text-white transition-colors">Terminal</a>
+          <a href="#arsenal" class="hover:text-white transition-colors">Arsenal</a>
+          <a href="#builds" class="hover:text-white transition-colors">Builds</a>
+        </nav>
+
+        <!-- Action Controls: Burst Ripples & Theme Switcher -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="ripple-fx-btn"
+            type="button"
+            class="btn-outline-glow px-3 py-1.5 rounded-xl text-xs font-mono font-medium flex items-center gap-1.5 cursor-pointer"
+            title="Trigger luminous ripple burst"
+          >
+            <span class="text-accent-3">✦</span>
+            <span class="hidden sm:inline">Burst Ripples</span>
+            <span class="sm:hidden">FX</span>
+          </button>
+
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="btn-glow px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer"
+            title="Switch visual theme"
+          >
+            <span id="theme-icon">🌸</span>
+            <span id="theme-label">Wisteria</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         HERO SECTION
+         ======================================================================== -->
+    <main id="top" class="flex-1">
+      <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center flex flex-col items-center">
+
+        <!-- Glowing Pill Badge -->
+        <div class="glass-panel inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-8">
+          <span class="w-2 h-2 rounded-full status-dot"></span>
+          <span class="font-mono text-[11px] sm:text-xs tracking-[0.18em] uppercase text-accent-2 font-medium">
+            CS @ BENNETT UNIVERSITY &bull; CYBERSECURITY SPECIALISATION
+          </span>
+        </div>
+
+        <!-- Massive Iridescent Shimmer Title with 3D Mouse Parallax -->
+        <div id="hero-title-wrap" class="perspective-1000 mb-5">
+          <h1 id="hero-title" class="shimmer-title font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight leading-none select-none">
+            AKIF OMAR
+          </h1>
+        </div>
+
+        <!-- Animated Live Typing Subtitle -->
+        <div class="h-9 sm:h-11 flex items-center justify-center mb-6">
+          <p class="font-mono text-base sm:text-xl md:text-2xl font-medium text-accent-3">
+            <span class="opacity-60 mr-1.5">&gt;</span><span id="typing-text"></span><span class="typing-cursor"></span>
+          </p>
+        </div>
+
+        <!-- Tagline -->
+        <p class="max-w-2xl text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-10 px-2">
+          I build interfaces and keep digging until I understand the system underneath.
+        </p>
+
+        <!-- Glowing Interactive CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+          <a
+            href="#builds"
+            class="btn-glow px-6 py-3 rounded-2xl text-sm sm:text-base font-semibold flex items-center gap-2"
+          >
+            <span>Explore Builds</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/akifomar?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-glow px-6 py-3 rounded-2xl text-sm sm:text-base font-medium flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-accent-2" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/akifomar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-glow px-6 py-3 rounded-2xl text-sm sm:text-base font-medium flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-accent-3" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           INTERACTIVE TERMINAL SECTION (root@akifomar:~#)
+           ======================================================================== -->
+      <section id="terminal" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-3 mb-1">01 // Interactive Shell</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">System Telemetry</h2>
+          </div>
+          <span class="hidden sm:inline-block font-mono text-xs text-slate-400">Type a command or click a chip below</span>
+        </div>
+
+        <!-- Glass Terminal Window -->
+        <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl">
+          <!-- macOS / Cyber Title Bar -->
+          <div class="px-4 py-3 border-b border-accent bg-black/40 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/90"></span>
+            </div>
+            <div class="font-mono text-xs text-slate-300 tracking-wide">
+              root@akifomar:~# — zsh
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-accent-2">
+              ONLINE
+            </div>
+          </div>
+
+          <!-- Quick-Click Command Chips -->
+          <div class="px-4 py-2.5 border-b border-accent bg-black/25 flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] text-slate-400 mr-1">Quick run:</span>
+            <button type="button" data-cmd="help" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-2 transition cursor-pointer">help</button>
+            <button type="button" data-cmd="whoami" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-2 transition cursor-pointer">whoami</button>
+            <button type="button" data-cmd="skills" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-2 transition cursor-pointer">skills</button>
+            <button type="button" data-cmd="projects" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-2 transition cursor-pointer">projects</button>
+            <button type="button" data-cmd="philosophy" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-2 transition cursor-pointer">philosophy</button>
+            <button type="button" data-cmd="theme" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-3 transition cursor-pointer">theme</button>
+            <button type="button" data-cmd="ripple" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-accent-3 transition cursor-pointer">ripple</button>
+            <button type="button" data-cmd="clear" class="cmd-chip font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-accent text-slate-300 transition cursor-pointer">clear</button>
+          </div>
+
+          <!-- Terminal Output Area -->
+          <div
+            id="terminal-output"
+            class="terminal-output p-4 sm:p-6 h-72 sm:h-80 overflow-y-auto font-mono text-xs sm:text-sm leading-relaxed space-y-2 bg-black/30"
+          ></div>
+
+          <!-- Interactive Command Input -->
+          <form id="terminal-form" class="px-4 sm:px-6 py-3.5 border-t border-accent bg-black/45 flex items-center gap-2.5">
+            <span class="font-mono text-xs sm:text-sm font-semibold text-accent-3 shrink-0">root@akifomar:~#</span>
+            <input
+              id="terminal-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Type 'help' and press Enter..."
+              class="w-full bg-transparent border-none outline-none font-mono text-xs sm:text-sm text-white placeholder-slate-500"
+            />
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           TECH STACK & ARSENAL SECTION
+           ======================================================================== -->
+      <section id="arsenal" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-3 mb-1">02 // Toolkit</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Tech Stack &amp; Arsenal</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Panel 1: Shipping With -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                <span class="text-accent-3">✦</span> Shipping With
+              </h3>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-accent text-accent-2">
+                PRODUCTION
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-2">
+                <span class="font-mono text-xs text-accent-3">01</span>
+                <span class="font-semibold text-white text-base">HTML5</span>
+                <span class="text-xs text-slate-400">Semantic structure &amp; accessibility</span>
+              </div>
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-2">
+                <span class="font-mono text-xs text-accent-2">02</span>
+                <span class="font-semibold text-white text-base">CSS3</span>
+                <span class="text-xs text-slate-400">Responsive UI, glass &amp; motion</span>
+              </div>
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-2">
+                <span class="font-mono text-xs text-accent-3">03</span>
+                <span class="font-semibold text-white text-base">JavaScript</span>
+                <span class="text-xs text-slate-400">Logic, DOM, Canvas &amp; state</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Leveling Up In -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                <span class="text-accent-2">⌘</span> Leveling Up In
+              </h3>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-accent text-accent-3">
+                DEEPENING
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-1.5">
+                <span class="font-semibold text-white text-base">Python</span>
+                <span class="text-xs text-slate-400">Scripting, automation &amp; tooling</span>
+              </div>
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-1.5">
+                <span class="font-semibold text-white text-base">Linux</span>
+                <span class="text-xs text-slate-400">Shell workflows &amp; OS internals</span>
+              </div>
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-1.5">
+                <span class="font-semibold text-white text-base">TCP/IP &amp; Networking</span>
+                <span class="text-xs text-slate-400">Packet flow, protocols &amp; routing</span>
+              </div>
+              <div class="tech-badge rounded-xl p-4 flex flex-col items-start gap-1.5">
+                <span class="font-semibold text-white text-base">Cybersecurity</span>
+                <span class="text-xs text-slate-400">Secure-by-design fundamentals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           SELECTED BUILDS SECTION (2x2 Grid of 3D Mouse Tilt Glass Cards)
+           ======================================================================== -->
+      <section id="builds" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-3 mb-1">03 // Selected Builds</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Shipped in Public</h2>
+          </div>
+          <a
+            href="https://github.com/akifomar?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-accent-2 hover:text-white transition-colors"
+          >
+            View all repositories ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 01: Minimal Calculator -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">01 // BUILD</span>
+                <span class="w-2 h-2 rounded-full bg-accent-2"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Minimal Calculator</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                A clean browser calculator exploring JavaScript logic, input handling, and responsive UI.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">HTML</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">CSS</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/minimal-calculator"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+              <a
+                href="https://akifomar.github.io/minimal-calculator/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
+              >
+                Live Demo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 02: Network Fundamentals -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">02 // BUILD</span>
+                <span class="w-2 h-2 rounded-full bg-accent-3"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Network Fundamentals</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                An interactive guide that traces a packet through the TCP/IP stack.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">TCP/IP</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Learning Tool</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/network-fundamentals"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+              <a
+                href="https://akifomar.github.io/network-fundamentals/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
+              >
+                Live Demo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 03: Study Sprint -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">03 // BUILD</span>
+                <span class="w-2 h-2 rounded-full bg-accent-2"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Study Sprint</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                A local-first study planner for focused blocks, tasks, and browser-based storage.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Local Storage</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Productivity</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/study-planner"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+              <a
+                href="https://akifomar.github.io/study-planner/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
+              >
+                Live Demo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 04: The Next Layer -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">04 // NEXT</span>
+                <span class="w-2 h-2 rounded-full status-dot"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">The Next Layer</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Python and Linux foundations. Better debugging. Clearer application logic. More secure-by-design thinking.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-3">LEARNING THROUGH PRACTICE</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Browse All Repositories ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         FOOTER
+         ======================================================================== -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+      <div class="glow-divider w-full mb-8"></div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div>
+          <p class="font-mono text-xs sm:text-sm tracking-[0.18em] text-accent-2 font-semibold">
+            MAKE IT USEFUL <span class="text-accent-3">/</span> UNDERSTAND WHY IT WORKS
+          </p>
+          <p class="font-mono text-[11px] text-slate-400 mt-1">
+            ✦ Click anywhere to send ripples
+          </p>
+        </div>
+
+        <div class="flex items-center gap-5 font-mono text-xs sm:text-sm">
+          <a
+            href="https://github.com/akifomar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-300 hover:text-white transition-colors"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://www.linkedin.com/in/akifomar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-300 hover:text-white transition-colors"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       INTERACTIVE CANVAS, TERMINAL, THEME SWITCHER & 3D TILT ENGINE
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. THEME MANAGEMENT (Wisteria Shimmer vs Cyber Matrix)
+         ---------------------------------------------------------------------- */
+      const THEMES = {
+        wisteria: {
+          name: 'Wisteria',
+          icon: '🌸',
+          bg: '#060412',
+          grid: 'rgba(192, 132, 252, 0.055)',
+          orbs: [
+            { r: 139, g: 92, b: 246 },  // Electric Violet
+            { r: 244, g: 114, b: 182 }, // Luminous Rose
+            { r: 192, g: 132, b: 252 }  // Wisteria
+          ],
+          waveColors: ['rgba(192, 132, 252, 0.22)', 'rgba(244, 114, 182, 0.18)', 'rgba(139, 92, 246, 0.15)'],
+          wisteria: ['rgba(192, 132, 252, 0.55)', 'rgba(244, 114, 182, 0.45)', 'rgba(233, 213, 255, 0.65)'],
+          ripples: ['#c084fc', '#f472b6', '#fbcfe8'],
+          sparks: ['#f472b6', '#c084fc', '#ffffff', '#fbcfe8']
+        },
+        matrix: {
+          name: 'Matrix',
+          icon: '🟢',
+          bg: '#020804',
+          grid: 'rgba(0, 255, 65, 0.065)',
+          orbs: [
+            { r: 0, g: 255, b: 65 },
+            { r: 0, g: 143, b: 17 },
+            { r: 52, g: 211, b: 153 }
+          ],
+          waveColors: ['rgba(0, 255, 65, 0.22)', 'rgba(52, 211, 153, 0.16)', 'rgba(0, 143, 17, 0.18)'],
+          wisteria: ['rgba(0, 255, 65, 0.5)', 'rgba(52, 211, 153, 0.42)', 'rgba(167, 243, 208, 0.6)'],
+          ripples: ['#00ff41', '#34d399', '#a7f3d0'],
+          sparks: ['#00ff41', '#34d399', '#ffffff', '#6ee7b7']
+        }
+      };
+
+      let currentThemeKey = 'wisteria';
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function setTheme(key) {
+        currentThemeKey = key;
+        const theme = THEMES[key];
+        document.body.classList.toggle('theme-matrix', key === 'matrix');
+        themeIcon.textContent = theme.icon;
+        themeLabel.textContent = theme.name;
+        spawnRippleBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 4);
+      }
+
+      function toggleTheme() {
+        setTheme(currentThemeKey === 'wisteria' ? 'matrix' : 'wisteria');
+      }
+
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      /* ----------------------------------------------------------------------
+         2. FULLSCREEN INTERACTIVE CANVAS (Wisteria, Bokeh, Waves, Ripples)
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Smooth pointer state for parallax
+      const pointer = { x: width * 0.5, y: height * 0.5, tx: width * 0.5, ty: height * 0.5 };
+      let lastMoveSpawn = 0;
+
+      // Scene entities
+      let orbs = [];
+      let motes = [];
+      let wisteriaStrands = [];
+      const ripples = [];
+      const sparks = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initSceneEntities();
+      }
+
+      function initSceneEntities() {
+        // Layered glowing bokeh orbs
+        orbs = Array.from({ length: 7 }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.min(width, height) * (0.22 + Math.random() * 0.2),
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          depth: 0.015 + (i % 3) * 0.012,
+          colorIdx: i % 3
+        }));
+
+        // Floating shimmering stardust motes
+        const moteCount = width < 640 ? 38 : 68;
+        motes = Array.from({ length: moteCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 0.9 + Math.random() * 2.1,
+          vy: -(0.18 + Math.random() * 0.45),
+          vx: (Math.random() - 0.5) * 0.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.03
+        }));
+
+        // Hanging swaying wisteria luminescence strands (left & right top edges)
+        wisteriaStrands = [];
+        const strandPositions = [0.04, 0.09, 0.14, 0.86, 0.91, 0.96];
+        strandPositions.forEach((ratio, idx) => {
+          wisteriaStrands.push({
+            baseX: width * ratio,
+            length: (height * 0.18) + (idx % 3) * 42,
+            petals: 7 + (idx % 3) * 2,
+            phase: idx * 1.1,
+            swaySpeed: 0.0012 + (idx % 3) * 0.0003
+          });
+        });
+      }
+
+      function spawnRipple(x, y, maxRadius = 190, lineWidth = 1.8) {
+        const theme = THEMES[currentThemeKey];
+        ripples.push({
+          x,
+          y,
+          radius: 8,
+          maxRadius,
+          alpha: 0.78,
+          speed: 2.4 + Math.random() * 1.4,
+          lineWidth,
+          color: theme.ripples[Math.floor(Math.random() * theme.ripples.length)]
+        });
+      }
+
+      function spawnSparks(x, y, count = 10) {
+        const theme = THEMES[currentThemeKey];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.8 + Math.random() * 2.8;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.4,
+            size: 1.5 + Math.random() * 3.2,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.016,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.12,
+            color: theme.sparks[Math.floor(Math.random() * theme.sparks.length)]
+          });
+        }
+      }
+
+      function spawnRippleBurst(x, y, rings = 3) {
+        for (let i = 0; i < rings; i++) {
+          setTimeout(() => {
+            spawnRipple(x, y, 220 + i * 75, 2.2 - i * 0.35);
+          }, i * 110);
+        }
+        spawnSparks(x, y, 18);
+      }
+
+      // Pointer & Touch Events
+      function handlePointerMove(clientX, clientY) {
+        pointer.tx = clientX;
+        pointer.ty = clientY;
+        const now = performance.now();
+        if (now - lastMoveSpawn > 95) {
+          lastMoveSpawn = now;
+          spawnRipple(clientX, clientY, 95, 1.1);
+          spawnSparks(clientX, clientY, 2);
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      window.addEventListener('click', (e) => {
+        // Avoid double-burst when clicking the FX button
+        if (e.target.closest('#ripple-fx-btn')) return;
+        spawnRippleBurst(e.clientX, e.clientY, 3);
+      });
+
+      document.getElementById('ripple-fx-btn').addEventListener('click', () => {
+        spawnRippleBurst(width * 0.5, height * 0.45, 5);
+        spawnRippleBurst(width * 0.25, height * 0.3, 3);
+        spawnRippleBurst(width * 0.75, height * 0.3, 3);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Animation Loop
+      function animate(time) {
+        try {
+          const theme = THEMES[currentThemeKey];
+
+          // Smooth pointer interpolation
+          pointer.x += (pointer.tx - pointer.x) * 0.06;
+          pointer.y += (pointer.ty - pointer.y) * 0.06;
+          const offsetX = pointer.x - width * 0.5;
+          const offsetY = pointer.y - height * 0.5;
+
+          // Clear background
+          ctx.fillStyle = theme.bg;
+          ctx.fillRect(0, 0, width, height);
+
+          // 1. Subtle Cyber Grid with Parallax
+          const gridSize = 48;
+          const gx = ((-offsetX * 0.02) % gridSize + gridSize) % gridSize;
+          const gy = ((-offsetY * 0.02) % gridSize + gridSize) % gridSize;
+          ctx.strokeStyle = theme.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let x = gx; x < width; x += gridSize) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+          }
+          for (let y = gy; y < height; y += gridSize) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+          }
+          ctx.stroke();
+
+          // 2. Layered Glowing Bokeh Orbs
+          ctx.globalCompositeOperation = 'screen';
+          for (const orb of orbs) {
+            orb.x += orb.vx;
+            orb.y += orb.vy;
+            if (orb.x < -orb.radius) orb.x = width + orb.radius;
+            if (orb.x > width + orb.radius) orb.x = -orb.radius;
+            if (orb.y < -orb.radius) orb.y = height + orb.radius;
+            if (orb.y > height + orb.radius) orb.y = -orb.radius;
+
+            const px = orb.x - offsetX * orb.depth * 3;
+            const py = orb.y - offsetY * orb.depth * 3;
+            const c = theme.orbs[orb.colorIdx];
+            const grad = ctx.createRadialGradient(px, py, 0, px, py, orb.radius);
+            grad.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, 0.24)`);
+            grad.addColorStop(0.55, `rgba(${c.r}, ${c.g}, ${c.b}, 0.07)`);
+            grad.addColorStop(1, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(px, py, orb.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 3. Flowing Silk Light Waves
+          theme.waveColors.forEach((color, idx) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            const baseY = height * (0.28 + idx * 0.22) - offsetY * (0.02 + idx * 0.01);
+            for (let x = 0; x <= width; x += 18) {
+              const wave =
+                Math.sin(x * 0.0035 + time * 0.0008 + idx * 1.7) * 34 +
+                Math.cos(x * 0.002 - time * 0.0005 + idx) * 20;
+              if (x === 0) ctx.moveTo(x, baseY + wave);
+              else ctx.lineTo(x, baseY + wave);
+            }
+            ctx.stroke();
+          });
+
+          // 4. Delicate Swaying Wisteria Luminescence Strands
+          for (const strand of wisteriaStrands) {
+            const sway = Math.sin(time * strand.swaySpeed + strand.phase) * 18;
+            ctx.strokeStyle = theme.wisteria[0];
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(strand.baseX, 0);
+            ctx.quadraticCurveTo(strand.baseX + sway * 0.5, strand.length * 0.5, strand.baseX + sway, strand.length);
+            ctx.stroke();
+
+            for (let p = 1; p <= strand.petals; p++) {
+              const t = p / strand.petals;
+              const px = strand.baseX + sway * t * t + Math.sin(p * 2.1) * 5;
+              const py = strand.length * t;
+              const rx = Math.max(2, 6.5 * (1 - t * 0.55));
+              const ry = Math.max(3, 9.5 * (1 - t * 0.5));
+              ctx.fillStyle = theme.wisteria[p % theme.wisteria.length];
+              ctx.beginPath();
+              ctx.ellipse(px, py, rx, ry, sway * 0.01, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // 5. Shimmering Stardust Motes
+          for (const m of motes) {
+            m.y += m.vy;
+            m.x += m.vx;
+            m.phase += m.speed;
+            if (m.y < -10) {
+              m.y = height + 10;
+              m.x = Math.random() * width;
+            }
+            const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(m.phase));
+            ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.75})`;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 6. Interactive Liquid Ripple Rings
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const r = ripples[i];
+            r.radius += r.speed;
+            r.alpha *= 0.965;
+            if (r.radius >= r.maxRadius || r.alpha <= 0.015) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = r.alpha;
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = r.lineWidth;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 7. Luminous Petal / Spark Particles
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vx *= 0.98;
+            s.vy *= 0.98;
+            s.rotation += s.rotSpeed;
+            s.alpha -= s.decay;
+            if (s.alpha <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.translate(s.x, s.y);
+            ctx.rotate(s.rotation);
+            ctx.globalAlpha = s.alpha;
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, s.size * 1.4, s.size * 0.65, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.globalCompositeOperation = 'source-over';
+        } catch (err) {
+          console.error('Canvas render error:', err);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. HERO 3D PARALLAX & LIVE TYPING SUBTITLE
+         ---------------------------------------------------------------------- */
+      const heroTitle = document.getElementById('hero-title');
+      window.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -10;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 12;
+        heroTitle.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }, { passive: true });
+
+      const typingEl = document.getElementById('typing-text');
+      const phrases = [
+        'Web Interfaces & Shaders',
+        'Systems & Linux Foundations',
+        'Networking & TCP/IP',
+        'Cybersecurity Specialisation'
+      ];
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function runTypingLoop() {
+        const current = phrases[phraseIdx];
+        if (!isDeleting) {
+          charIdx++;
+          typingEl.textContent = current.slice(0, charIdx);
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(runTypingLoop, 1800);
+            return;
+          }
+          setTimeout(runTypingLoop, 58);
+        } else {
+          charIdx--;
+          typingEl.textContent = current.slice(0, charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(runTypingLoop, 320);
+            return;
+          }
+          setTimeout(runTypingLoop, 32);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. REAL WORKING INTERACTIVE TERMINAL (root@akifomar:~#)
+         ---------------------------------------------------------------------- */
+      const termOutput = document.getElementById('terminal-output');
+      const termForm = document.getElementById('terminal-form');
+      const termInput = document.getElementById('terminal-input');
+      const cmdHistory = [];
+      let historyIndex = -1;
+
+      function appendLine(html, className = 'text-slate-300') {
+        const div = document.createElement('div');
+        div.className = className;
+        div.innerHTML = html;
+        termOutput.appendChild(div);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      const COMMANDS = {
+        help: () => {
+          appendLine('<span class="text-accent-3 font-semibold">Available Commands:</span>');
+          appendLine('  <span class="text-accent-2">whoami</span>      — Bio, education &amp; cybersecurity track');
+          appendLine('  <span class="text-accent-2">skills</span>      — Shipping stack &amp; active learning progress');
+          appendLine('  <span class="text-accent-2">projects</span>    — Selected builds with live links');
+          appendLine('  <span class="text-accent-2">philosophy</span>  — Core engineering mindset');
+          appendLine('  <span class="text-accent-2">theme</span>       — Toggle Wisteria Shimmer / Cyber Matrix');
+          appendLine('  <span class="text-accent-2">ripple</span>      — Trigger a luminous ripple burst on canvas');
+          appendLine('  <span class="text-accent-2">clear</span>       — Clear terminal output');
+        },
+        whoami: () => {
+          appendLine('<span class="text-accent-3 font-semibold">akif_omar</span> — Computer Science @ Bennett University');
+          appendLine('Track:   Cybersecurity Specialisation');
+          appendLine('Focus:   Web interfaces, systems fundamentals, networking &amp; security');
+          appendLine('Status:  Shipping small, useful applications while digging deeper every build.');
+        },
+        skills: () => {
+          appendLine('<span class="text-accent-3 font-semibold">[SHIPPING WITH]</span>');
+          appendLine('  HTML5 / CSS3    <span class="text-accent-2">[█████████░]</span> 90%');
+          appendLine('  JavaScript      <span class="text-accent-2">[████████░░]</span> 82%');
+          appendLine('<span class="text-accent-3 font-semibold mt-1 inline-block">[LEVELING UP IN]</span>');
+          appendLine('  Python          <span class="text-accent-2">[██████░░░░]</span> 65%');
+          appendLine('  Linux &amp; Shell   <span class="text-accent-2">[██████░░░░]</span> 62%');
+          appendLine('  TCP/IP &amp; Sec    <span class="text-accent-2">[███████░░░]</span> 70%');
+        },
+        projects: () => {
+          appendLine('<span class="text-accent-3 font-semibold">Selected Builds:</span>');
+          appendLine('  01. <a href="https://github.com/akifomar/minimal-calculator" target="_blank" class="underline text-accent-2 hover:text-white">Minimal Calculator</a> · <a href="https://akifomar.github.io/minimal-calculator/" target="_blank" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  02. <a href="https://github.com/akifomar/network-fundamentals" target="_blank" class="underline text-accent-2 hover:text-white">Network Fundamentals</a> · <a href="https://akifomar.github.io/network-fundamentals/" target="_blank" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  03. <a href="https://github.com/akifomar/study-planner" target="_blank" class="underline text-accent-2 hover:text-white">Study Sprint</a> · <a href="https://akifomar.github.io/study-planner/" target="_blank" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+        },
+        philosophy: () => {
+          appendLine('<span class="text-accent-2 italic">"Make it useful. Understand why it works."</span>');
+        },
+        theme: () => {
+          toggleTheme();
+          appendLine(`Theme switched to <span class="text-accent-3 font-semibold">${THEMES[currentThemeKey].name}</span>.`);
+        },
+        ripple: () => {
+          spawnRippleBurst(width * 0.5, height * 0.45, 5);
+          appendLine('<span class="text-accent-3">✦ Luminous ripple burst dispatched across viewport.</span>');
+        },
+        clear: () => {
+          termOutput.innerHTML = '';
+        }
+      };
+
+      function executeCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        cmdHistory.unshift(cmd);
+        historyIndex = -1;
+
+        appendLine(`<span class="text-accent-3">root@akifomar:~#</span> <span class="text-white">${cmd.replace(/</g, '&lt;')}</span>`);
+
+        if (COMMANDS[cmd]) {
+          COMMANDS[cmd]();
+        } else {
+          appendLine(`<span class="text-rose-400">zsh: command not found: ${cmd.replace(/</g, '&lt;')}</span> — try <span class="text-accent-2">help</span>.`);
+        }
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeCommand(termInput.value);
+        termInput.value = '';
+      });
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' && cmdHistory.length) {
+          e.preventDefault();
+          historyIndex = Math.min(historyIndex + 1, cmdHistory.length - 1);
+          termInput.value = cmdHistory[historyIndex];
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          historyIndex = Math.max(historyIndex - 1, -1);
+          termInput.value = historyIndex === -1 ? '' : cmdHistory[historyIndex];
+        }
+      });
+
+      document.querySelectorAll('.cmd-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          executeCommand(chip.dataset.cmd);
+          termInput.focus();
+        });
+      });
+
+      // Boot sequence on load
+      function runBootSequence() {
+        const bootLines = [
+          { text: '[BOOT] Initializing akifomar.github.io telemetry...', delay: 180, cls: 'text-slate-400' },
+          { text: '[OK]   Loaded ambient shader canvas &amp; interactive shell.', delay: 520, cls: 'text-accent-2' },
+          { text: 'Welcome! Type <span class="text-accent-3 font-semibold">help</span> or click any command chip above.', delay: 880, cls: 'text-white' }
+        ];
+        bootLines.forEach((line) => {
+          setTimeout(() => appendLine(line.text, line.cls), line.delay);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. 3D MOUSE TILT & SPOTLIGHT HOVER ON PROJECT CARDS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+
+          const rx = ((y / rect.height) - 0.5) * -9;
+          const ry = ((x / rect.width) - 0.5) * 9;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. INITIALIZE ON WINDOW LOAD
+         ---------------------------------------------------------------------- */
+      window.onload = function () {
+        resizeCanvas();
+        requestAnimationFrame(animate);
+        runTypingLoop();
+        runBootSequence();
+      };
+    })();
+  </script>
+</body>
+</html>
