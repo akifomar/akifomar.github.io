@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Akif Omar — Computer Science & Cybersecurity student at Bennett University building web interfaces, Python CLIs, and networking tools." />
+  <meta name="theme-color" content="#060412" />
   <title>Akif Omar — Web • Systems • Security</title>
 
   <!-- Google Fonts: Syne (Display), Space Grotesk (Body), JetBrains Mono (Code/Terminal) -->
@@ -292,6 +294,7 @@
           <a href="#terminal" class="hover:text-white transition-colors">Terminal</a>
           <a href="#arsenal" class="hover:text-white transition-colors">Arsenal</a>
           <a href="#builds" class="hover:text-white transition-colors">Builds</a>
+          <a href="https://akifomar.github.io/portfolio3d/" class="hover:text-white transition-colors text-accent-2">3D Portfolio ↗</a>
         </nav>
 
         <!-- Action Controls: Burst Ripples & Theme Switcher -->
@@ -335,7 +338,7 @@
         </div>
 
         <!-- Massive Iridescent Shimmer Title with 3D Mouse Parallax -->
-        <div id="hero-title-wrap" class="perspective-1000 mb-5">
+        <div id="hero-title-wrap" class="mb-5">
           <h1 id="hero-title" class="shimmer-title font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight leading-none select-none">
             AKIF OMAR
           </h1>
@@ -547,26 +550,55 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Card 01: Minimal Calculator -->
+          <!-- Card 01: Bobina -->
           <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div class="tilt-card-inner">
               <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs text-accent-3 tracking-widest">01 // BUILD</span>
-                <span class="w-2 h-2 rounded-full bg-accent-2"></span>
+                <span class="font-mono text-xs text-accent-3 tracking-widest">01 // CLI &amp; MEDIA</span>
+                <span class="w-2 h-2 rounded-full bg-accent-3"></span>
               </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Minimal Calculator</h3>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Bobina</h3>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                A clean browser calculator exploring JavaScript logic, input handling, and responsive UI.
+                Fast, clean video &amp; audio downloader built with Python (named after <em>reel</em> in Spanish, Italian, and Portuguese).
               </p>
               <div class="flex flex-wrap gap-2 mb-7">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">HTML</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">CSS</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Python</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">CLI</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Media Tool</span>
               </div>
             </div>
             <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
               <a
-                href="https://github.com/akifomar/minimal-calculator"
+                href="https://github.com/akifomar/bobina"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 02: Digital Design Study Hub -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">02 // STUDY TOOL</span>
+                <span class="w-2 h-2 rounded-full bg-accent-2"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Digital Design Study Hub</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Interactive study hub with a 4-variable K-Map builder, Hamming (7,4) lab, mock exams, and flashcards.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">K-Map</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Hamming (7,4)</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/digital-design-study-hub"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
@@ -574,7 +606,7 @@
                 Code ↗
               </a>
               <a
-                href="https://akifomar.github.io/minimal-calculator/"
+                href="https://akifomar.github.io/digital-design-study-hub/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
@@ -584,16 +616,156 @@
             </div>
           </article>
 
-          <!-- Card 02: Network Fundamentals -->
+          <!-- Card 03: Hostel Mess Feedback Analyzer -->
           <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div class="tilt-card-inner">
               <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs text-accent-3 tracking-widest">02 // BUILD</span>
+                <span class="font-mono text-xs text-accent-3 tracking-widest">03 // PYTHON CLI</span>
+                <span class="w-2 h-2 rounded-full bg-accent-3"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Hostel Mess Feedback Analyzer</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Menu-driven Python CLI to collect, validate, rank, and analyze hostel mess meal feedback from CSV data.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Python</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">CSV</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">CLI</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/hostel-mess-feedback-analyzer"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 04: Campus Event Hub -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">04 // WEB APP</span>
+                <span class="w-2 h-2 rounded-full bg-accent-2"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Campus Event Hub</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Responsive campus event discovery and demo registration web app built with HTML, CSS, and vanilla JavaScript.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">HTML</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">CSS</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/campus-event-hub"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+              <a
+                href="https://akifomar.github.io/campus-event-hub/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
+              >
+                Live Demo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 05: Point-Line Flowers -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">05 // GENERATIVE</span>
+                <span class="w-2 h-2 rounded-full bg-accent-3"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Point-Line Flowers</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Interactive generative point-line botanical sketches built with standalone HTML and Canvas.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">HTML</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Canvas</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Generative Art</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/point-line-flowers"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+              <a
+                href="https://akifomar.github.io/point-line-flowers/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
+              >
+                Live Demo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 06: 3D WebGL Portfolio -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">06 // 3D WEBGL</span>
+                <span class="w-2 h-2 rounded-full status-dot"></span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">3D WebGL Portfolio</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Interactive 3D WebGL portfolio built with Three.js, Tailwind CSS, live theme switching, and a built-in terminal.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Three.js</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">WebGL</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="https://github.com/akifomar/portfolio3d"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
+              >
+                Code ↗
+              </a>
+              <a
+                href="https://akifomar.github.io/portfolio3d/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
+              >
+                Live Demo ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 07: Network Fundamentals -->
+          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="tilt-card-inner">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-accent-3 tracking-widest">07 // NETWORKING</span>
                 <span class="w-2 h-2 rounded-full bg-accent-3"></span>
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Network Fundamentals</h3>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                An interactive guide that traces a packet through the TCP/IP stack.
+                An interactive TCP/IP learning guide built with HTML, CSS, and JavaScript.
               </p>
               <div class="flex flex-wrap gap-2 mb-7">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
@@ -621,16 +793,16 @@
             </div>
           </article>
 
-          <!-- Card 03: Study Sprint -->
+          <!-- Card 08: Study Planner -->
           <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div class="tilt-card-inner">
               <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs text-accent-3 tracking-widest">03 // BUILD</span>
+                <span class="font-mono text-xs text-accent-3 tracking-widest">08 // PRODUCTIVITY</span>
                 <span class="w-2 h-2 rounded-full bg-accent-2"></span>
               </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Study Sprint</h3>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Study Planner</h3>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                A local-first study planner for focused blocks, tasks, and browser-based storage.
+                A local-first study planner with focus blocks and browser storage.
               </p>
               <div class="flex flex-wrap gap-2 mb-7">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-2">JavaScript</span>
@@ -654,33 +826,6 @@
                 class="btn-glow px-4 py-2 rounded-xl text-xs font-mono font-semibold"
               >
                 Live Demo ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 04: The Next Layer -->
-          <article class="glass-panel tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-            <div class="tilt-card-inner">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs text-accent-3 tracking-widest">04 // NEXT</span>
-                <span class="w-2 h-2 rounded-full status-dot"></span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">The Next Layer</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                Python and Linux foundations. Better debugging. Clearer application logic. More secure-by-design thinking.
-              </p>
-              <div class="flex flex-wrap gap-2 mb-7">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-accent text-accent-3">LEARNING THROUGH PRACTICE</span>
-              </div>
-            </div>
-            <div class="tilt-card-inner flex items-center gap-3 pt-4 border-t border-white/10">
-              <a
-                href="https://github.com/akifomar?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-outline-glow px-4 py-2 rounded-xl text-xs font-mono font-medium"
-              >
-                Browse All Repositories ↗
               </a>
             </div>
           </article>
@@ -1184,9 +1329,14 @@
         },
         projects: () => {
           appendLine('<span class="text-accent-3 font-semibold">Selected Builds:</span>');
-          appendLine('  01. <a href="https://github.com/akifomar/minimal-calculator" target="_blank" class="underline text-accent-2 hover:text-white">Minimal Calculator</a> · <a href="https://akifomar.github.io/minimal-calculator/" target="_blank" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
-          appendLine('  02. <a href="https://github.com/akifomar/network-fundamentals" target="_blank" class="underline text-accent-2 hover:text-white">Network Fundamentals</a> · <a href="https://akifomar.github.io/network-fundamentals/" target="_blank" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
-          appendLine('  03. <a href="https://github.com/akifomar/study-planner" target="_blank" class="underline text-accent-2 hover:text-white">Study Sprint</a> · <a href="https://akifomar.github.io/study-planner/" target="_blank" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  01. <a href="https://github.com/akifomar/bobina" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Bobina</a> · Python CLI media downloader');
+          appendLine('  02. <a href="https://github.com/akifomar/digital-design-study-hub" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Digital Design Study Hub</a> · <a href="https://akifomar.github.io/digital-design-study-hub/" target="_blank" rel="noopener noreferrer" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  03. <a href="https://github.com/akifomar/hostel-mess-feedback-analyzer" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Hostel Mess Feedback Analyzer</a> · Python CSV CLI');
+          appendLine('  04. <a href="https://github.com/akifomar/campus-event-hub" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Campus Event Hub</a> · <a href="https://akifomar.github.io/campus-event-hub/" target="_blank" rel="noopener noreferrer" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  05. <a href="https://github.com/akifomar/point-line-flowers" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Point-Line Flowers</a> · <a href="https://akifomar.github.io/point-line-flowers/" target="_blank" rel="noopener noreferrer" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  06. <a href="https://github.com/akifomar/portfolio3d" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">3D WebGL Portfolio</a> · <a href="https://akifomar.github.io/portfolio3d/" target="_blank" rel="noopener noreferrer" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  07. <a href="https://github.com/akifomar/network-fundamentals" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Network Fundamentals</a> · <a href="https://akifomar.github.io/network-fundamentals/" target="_blank" rel="noopener noreferrer" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
+          appendLine('  08. <a href="https://github.com/akifomar/study-planner" target="_blank" rel="noopener noreferrer" class="underline text-accent-2 hover:text-white">Study Planner</a> · <a href="https://akifomar.github.io/study-planner/" target="_blank" rel="noopener noreferrer" class="text-accent-3 hover:underline">[Live Demo ↗]</a>');
         },
         philosophy: () => {
           appendLine('<span class="text-accent-2 italic">"Make it useful. Understand why it works."</span>');
